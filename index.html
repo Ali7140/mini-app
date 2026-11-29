@@ -1,0 +1,64 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  body {
+    font-family: sans-serif;
+    background: #f2f2f2;
+    padding: 16px;
+  }
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    max-width: 300px;
+  }
+  .price {
+    color: green;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  button {
+    background: #2a9df4;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .qizil {
+    background: #e74c3c;
+  }
+</style>
+
+<div class="card">
+  <h2>Mahsulot nomi</h2>
+  <p class="price">1500 ₽</p>
+  <button onclick="qosh()">Savatga</button>
+  <button class="qizil" onclick="olib()">Olib tashlash</button>
+  <p id="savat">Savatda: 0 ta</p>
+  <p id="jami">Jami: 0 ₽</p>
+</div>
+
+<script>
+  let soni = 0;
+  let narx = 1500;
+
+  function yangila() {
+    document.getElementById("savat").textContent = "Savatda: " + soni + " ta";
+    document.getElementById("jami").textContent = "Jami: " + (soni * narx) + " ₽";
+  }
+
+  function qosh() {
+    soni = soni + 1;
+    yangila();
+  }
+
+  function olib() {
+    if (soni > 0) {
+      soni = soni - 1;
+    }
+    yangila();
+  }
+</script>
