@@ -40,4 +40,39 @@
   <h2>Mahsulot nomi</h2>
   <p class="price">1500 ₽</p>
   <button onclick="qosh()">Savatga</button>
-  <button class="qizil" onclick="olib()">Olib ta
+  <button class="qizil" onclick="olib()">Olib tashlash</button>
+  <p id="savat">Savatda: 0 ta</p>
+  <p id="jami">Jami: 0 ₽</p>
+  <button class="yashil" onclick="buyurtma()">Buyurtma berish</button>
+</div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+
+  let soni = 0;
+  let narx = 1500;
+
+  function yangila() {
+    document.getElementById("savat").textContent = "Savatda: " + soni + " ta";
+    document.getElementById("jami").textContent = "Jami: " + (soni * narx) + " ₽";
+  }
+
+  function qosh() {
+    soni = soni + 1;
+    yangila();
+  }
+
+  function olib() {
+    if (soni > 0) {
+      soni = soni - 1;
+    }
+    yangila();
+  }
+
+  function buyurtma() {
+    if (soni === 0) {
+      alert("Savat bo'sh");
+      return;
+    }
