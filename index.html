@@ -2,29 +2,38 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-  :root { --bg:#fff; --fg:#0a0a0a; --mut:#8c8c8c; --line:#e9e9e9; }
-  :root[data-theme="dark"] { --bg:#000; --fg:#f4f4f4; --mut:#7a7a7a; --line:#1f1f1f; }
+  :root { --bg:#fff; --fg:#0a0a0a; --mut:#8c8c8c; --line:#ebebeb; }
+  :root[data-theme="dark"] { --bg:#000; --fg:#f4f4f4; --mut:#7a7a7a; --line:#1e1e1e; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; padding:0 20px 160px; }
-  header { text-align:center; padding:34px 0 22px; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; padding-bottom:170px; font-variant-numeric:tabular-nums; }
+  .w { padding:0 20px; }
+  header { text-align:center; padding:34px 0 18px; }
   .brand { font-size:21px; font-weight:300; letter-spacing:.45em; margin-right:-.45em; }
   .sub { font-size:9px; letter-spacing:.38em; color:var(--mut); margin-top:10px; }
-  #warn { display:none; font-size:12px; line-height:1.5; border:1px solid var(--fg); padding:12px 14px; margin-bottom:14px; }
-  #qidir { width:100%; border:none; border-bottom:1px solid var(--line); background:transparent; color:var(--fg); font-size:15px; padding:14px 0; outline:none; border-radius:0; }
-  #qidir:focus { border-bottom-color:var(--fg); }
-  #tabs { display:flex; gap:24px; overflow-x:auto; scrollbar-width:none; margin:0 -20px; padding:4px 20px 0; }
+  #warn { display:none; font-size:12px; line-height:1.5; border:1px solid var(--fg); padding:12px 14px; margin:0 20px 12px; }
+  #top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
+  #qidir { display:block; width:100%; border:none; background:transparent; color:var(--fg); font-size:15px; padding:14px 0 10px; outline:none; border-radius:0; }
+  #tabs { display:flex; gap:24px; overflow-x:auto; scrollbar-width:none; margin:0 -20px; padding:0 20px; }
   #tabs::-webkit-scrollbar { display:none; }
-  .tab { flex:none; background:none; border:none; border-bottom:1px solid transparent; color:var(--mut); font-size:11px; letter-spacing:.16em; text-transform:uppercase; padding:14px 0 10px; }
+  .tab { flex:none; background:none; border:none; border-bottom:1px solid transparent; color:var(--mut); font-size:11px; letter-spacing:.16em; text-transform:uppercase; padding:10px 0 12px; margin-bottom:-1px; }
   .tab.on { color:var(--fg); border-bottom-color:var(--fg); }
-  .h { font-size:10px; letter-spacing:.34em; color:var(--mut); text-transform:uppercase; padding:30px 0 6px; }
-  .row { display:flex; align-items:center; gap:14px; padding:16px 0; border-bottom:1px solid var(--line); animation:in .35s ease both; }
-  .th { flex:none; width:44px; height:56px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); color:var(--mut); transition:.2s; }
-  .row.sel .th { border-color:var(--fg); color:var(--fg); }
-  .info { flex:1; min-width:0; }
-  .model { font-size:15px; font-weight:500; letter-spacing:.01em; }
-  .spec { font-size:12px; color:var(--mut); margin-top:4px; }
-  .price { font-size:14px; margin-top:9px; letter-spacing:.03em; }
-  .flag { margin-left:8px; font-size:13px; }
+  .h { font-size:10px; letter-spacing:.34em; color:var(--mut); text-transform:uppercase; padding:26px 0 4px; }
+  .g { border-bottom:1px solid var(--line); content-visibility:auto; contain-intrinsic-size:auto 72px; }
+  .gh { width:100%; display:flex; align-items:center; gap:12px; background:none; border:none; color:inherit; text-align:left; padding:18px 0; font:inherit; }
+  .gt { flex:1; min-width:0; }
+  .gn { font-size:16px; font-weight:500; letter-spacing:.01em; }
+  .gs { font-size:12px; color:var(--mut); margin-top:5px; }
+  .bdg { display:none; min-width:22px; height:22px; border-radius:11px; background:var(--fg); color:var(--bg); font-size:12px; line-height:22px; text-align:center; padding:0 6px; }
+  .chev { width:9px; height:9px; border-right:1.2px solid var(--mut); border-bottom:1.2px solid var(--mut); transform:rotate(45deg); transition:transform .25s; margin:0 4px 3px 2px; }
+  .g.open .chev { transform:rotate(-135deg); margin-bottom:-3px; }
+  .gb { display:none; padding:0 0 10px; }
+  .g.open .gb { display:block; animation:in .25s ease both; }
+  .v { display:flex; align-items:center; gap:12px; padding:12px 0 12px 14px; margin-left:2px; border-left:1px solid var(--line); }
+  .v.sel { border-left-color:var(--fg); }
+  .vi { flex:1; min-width:0; }
+  .vs { font-size:13.5px; }
+  .vp { font-size:13px; color:var(--mut); margin-top:5px; }
+  .vp b { color:var(--fg); font-weight:500; margin-right:8px; }
   .ctl { display:flex; align-items:center; gap:10px; }
   .ctl button { width:32px; height:32px; border-radius:50%; border:1px solid var(--fg); background:transparent; color:var(--fg); font-size:17px; line-height:1; padding:0; }
   .ctl button.p { background:var(--fg); color:var(--bg); }
@@ -32,12 +41,14 @@
   .q { min-width:18px; text-align:center; font-size:14px; }
   .empty { text-align:center; color:var(--mut); padding:50px 0; font-size:13px; letter-spacing:.1em; }
   #bar { position:fixed; left:0; right:0; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px)); }
-  #sum { display:flex; justify-content:space-between; align-items:baseline; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); margin-bottom:12px; }
+  #sum { display:flex; align-items:baseline; gap:12px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); margin-bottom:12px; }
+  #cnt { flex:1; }
+  #clr { display:none; background:none; border:none; color:var(--mut); font-size:11px; letter-spacing:.14em; text-transform:uppercase; text-decoration:underline; padding:0; }
   #tot { color:var(--fg); font-size:17px; letter-spacing:.04em; }
   #btn { width:100%; padding:17px; border:none; border-radius:2px; background:var(--fg); color:var(--bg); font-size:12px; letter-spacing:.28em; text-transform:uppercase; transition:opacity .2s; }
   #btn.off { opacity:.35; }
   #btn:active { transform:scale(.99); }
-  @keyframes in { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+  @keyframes in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
 </style>
 
 <header>
@@ -45,11 +56,13 @@
   <div class="sub">ОРИГИНАЛЬНАЯ ЭЛЕКТРОНИКА</div>
 </header>
 <div id="warn">Чтобы заказ дошёл до магазина, откройте каталог кнопкой «🛒 Каталог» внизу чата (после команды /start). Из меню оформить заказ не получится.</div>
-<input id="qidir" placeholder="Поиск: A57, S26 Ultra, Blue…" oninput="chiz()">
-<div id="tabs"></div>
-<div id="royxat"></div>
+<div id="top"><div class="w">
+  <input id="qidir" placeholder="Поиск: A57, S26 Ultra, Blue…" oninput="chiz()">
+  <div id="tabs"></div>
+</div></div>
+<div class="w" id="royxat"></div>
 <div id="bar">
-  <div id="sum"><span id="cnt">Корзина пуста</span><span id="tot"></span></div>
+  <div id="sum"><span id="cnt">Корзина пуста</span><button id="clr" onclick="clr()">Очистить</button><span id="tot"></span></div>
   <button id="btn" class="off" onclick="buyurtma()">Оформить заказ</button>
 </div>
 
@@ -65,183 +78,207 @@
   }
   tema();
   try { tg.onEvent("themeChanged", tema); } catch (e) {}
-
   try {
-    if (tg.initDataUnsafe && tg.initDataUnsafe.query_id) {
-      document.getElementById("warn").style.display = "block";
-    }
+    if (tg.initDataUnsafe && tg.initDataUnsafe.query_id) document.getElementById("warn").style.display = "block";
   } catch (e) {}
+
+  function hap() { try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {} }
+  function say(m) { if (tg.showAlert) { try { tg.showAlert(m); return; } catch (e) {} } alert(m); }
 
   const FL = { k:"🇰🇿", u:"🇦🇪", z:"🇦🇪🇿🇦", r:"🇷🇺", i:"🇮🇳", m:"🇲🇾", d:"🇮🇩" };
 
   const DATA = `
 #Galaxy A
-A07S 4/64 Black|10300|k
-A07S 4/64 Green|10300|k
-A07S 4/64 Violet|10300|z
-A07S 4/64 Violet|10300|k
-A07 4/128GB Black|11900|u
-A07 4/128GB Green|11900|u
-A07S 4/128 Green|11550|k
-A08 6/128 Green|15600|k
-A17 4/128 Black|15300|z
-A17 4/128 Blue|15500|z
-A17 4/128 Gray|15300|z
-A17 8/256 Black|20000|m
-A17 8/256 Blue|20000|m
-A17 8/256 Gray|20000|m
-A18 4/128 Blue|16300|k
-A18 4/128 Silver|16500|z
-A18 8/256 Black|22900|k
-A18 8/256 Blue|22900|k
-A18 8/256 Silver|22900|k
-A27 6/128 Blue 5G|21800|z
-A27 6/128 Pink 5G|21100|r
-A27 8/256 Black 5G|24900|m
-A27 8/256 Blue 5G|24900|m
-A27 8/256 Pink 5G|26800|r
-A36 8/256GB Black|25200|u
-A36 8/256GB Lavander|25200|u
-A36 8/256GB White|25200|u
-A36 8/256GB Lime|25200|u
-A37 8/128 Charcoal 5G|25300|z
-A37 8/128 Charcoal 5G|25300|r
-A37 8/128 Lavender 5G|25300|z
-A37 8/128 Lavender 5G|25300|r
-A37 8/128 White 5G|24900|k
-A37 8/256 Charcoal 5G|28900|k
-A37 12/256 GrayGreen 5G|29800|m
-A57 8/128 Gray 5G|29700|r
-A57 8/128 Icyblue 5G|29200|z
-A57 8/128 Icyblue 5G|29300|k
-A57 8/128 Lilac 5G|29300|k
-A57 8/128 Navi 5G|29500|z
-A57 8/256 Gray 5G|34200|r
-A57 8/256 Lilac 5G|35100|r
-A57 12/256 Gray 5G|39300|d
-A57 12/256 Icyblue 5G|39300|d
-A57 12/256 Lilac 5G|39500|d
-A57 12/256 Navi 5G|39000|d
-A57 12/512 Gray 5G|40900|m
-A57 12/512 Icyblue 5G|42500|z
-A57 12/512 Navi 5G|40000|m
+@A07S
+4/64 Black|10300|k
+4/64 Green|10300|k
+4/64 Violet|10300|z
+4/64 Violet|10300|k
+4/128 Green|11550|k
+@A07
+4/128GB Black|11900|u
+4/128GB Green|11900|u
+@A08
+6/128 Green|15600|k
+@A17
+4/128 Black|15300|z
+4/128 Blue|15500|z
+4/128 Gray|15300|z
+8/256 Black|20000|m
+8/256 Blue|20000|m
+8/256 Gray|20000|m
+@A18
+4/128 Blue|16300|k
+4/128 Silver|16500|z
+8/256 Black|22900|k
+8/256 Blue|22900|k
+8/256 Silver|22900|k
+@A27
+6/128 Blue 5G|21800|z
+6/128 Pink 5G|21100|r
+8/256 Black 5G|24900|m
+8/256 Blue 5G|24900|m
+8/256 Pink 5G|26800|r
+@A36
+8/256GB Black|25200|u
+8/256GB Lavander|25200|u
+8/256GB White|25200|u
+8/256GB Lime|25200|u
+@A37
+8/128 Charcoal 5G|25300|z
+8/128 Charcoal 5G|25300|r
+8/128 Lavender 5G|25300|z
+8/128 Lavender 5G|25300|r
+8/128 White 5G|24900|k
+8/256 Charcoal 5G|28900|k
+12/256 GrayGreen 5G|29800|m
+@A57
+8/128 Gray 5G|29700|r
+8/128 Icyblue 5G|29200|z
+8/128 Icyblue 5G|29300|k
+8/128 Lilac 5G|29300|k
+8/128 Navi 5G|29500|z
+8/256 Gray 5G|34200|r
+8/256 Lilac 5G|35100|r
+12/256 Gray 5G|39300|d
+12/256 Icyblue 5G|39300|d
+12/256 Lilac 5G|39500|d
+12/256 Navi 5G|39000|d
+12/512 Gray 5G|40900|m
+12/512 Icyblue 5G|42500|z
+12/512 Navi 5G|40000|m
 #Galaxy S25
-S25 FE 8/128 Jet Black 5G|37700|i
-S25 FE 8/128 Navi 5G|37700|i
-S25 FE 8/256 Jet Black 5G|42300|i
-S25 FE 8/256 White 5G|44600|z
-S25 12/256 Ice Blue 5G|49700|i
-S25 12/256 Mint 5G|48900|i
-S25 12/256 Navi 5G|49900|i
-S25 12/256 Silver 5G|48700|i
-S25 Ultra 12/256 Black 5G|69400|z
-S25 Ultra 12/256 Gray 5G|69400|z
-S25 Ultra 12/256 SilverBlue 5G|68700|z
-S25 Ultra 12/256 WhiteSilver 5G|68900|z
-S25 Ultra 12/512 Black 5G|72700|z
-S25 Ultra 12/512 Gray 5G|73400|z
-S25 Ultra 12/512 Jet Black 5G|75700|z
-S25 Ultra 12/1tb Black 5G|79100|z
-S25 Ultra 12/1tb Gray 5G|78700|z
-S25 Ultra 12/1tb SilverBlue 5G|78700|z
-S25 Ultra 12/1tb WhiteSilver 5G|78900|z
+@S25 FE
+8/128 Jet Black 5G|37700|i
+8/128 Navi 5G|37700|i
+8/256 Jet Black 5G|42300|i
+8/256 White 5G|44600|z
+@S25
+12/256 Ice Blue 5G|49700|i
+12/256 Mint 5G|48900|i
+12/256 Navi 5G|49900|i
+12/256 Silver 5G|48700|i
+@S25 Ultra
+12/256 Black 5G|69400|z
+12/256 Gray 5G|69400|z
+12/256 SilverBlue 5G|68700|z
+12/256 WhiteSilver 5G|68900|z
+12/512 Black 5G|72700|z
+12/512 Gray 5G|73400|z
+12/512 Jet Black 5G|75700|z
+12/1tb Black 5G|79100|z
+12/1tb Gray 5G|78700|z
+12/1tb SilverBlue 5G|78700|z
+12/1tb WhiteSilver 5G|78900|z
 #Galaxy S26
-S26 FE 8/256 BlueBerry|44100|k
-S26 FE 8/256 Graphite|44400|k
-S26 FE 8/256 Pistachio|44100|r
-S26 12/256 Black|59900|k
-S26 12/256 Cobalt Violet|58900|k
-S26 12/256 Pink Gold|59700|i
-S26 12/256 Silver|59700|i
-S26 12/256 Sky Blue|58700|k
-S26 12/256 White|59400|z
-S26 12/256 White|58900|i
-S26 12/512 Black|69900|z
-S26 12/512 Cobalt Violet|69300|k
-S26 12/512 White|69300|k
-S26+ 12/256 Black|70600|z
-S26+ 12/256 Cobalt Violet|69400|z
-S26+ 12/256 Sky Blue|68900|k
-S26+ 12/256 White|68900|k
-S26+ 12/512 Black|74900|k
-S26+ 12/512 Cobalt Violet|75400|k
-S26+ 12/512 Sky Blue|75700|z
-S26+ 12/512 White|75900|k
-S26 Ultra 12/256 Black|81400|z
-S26 Ultra 12/256 Black|81500|k
-S26 Ultra 12/256 Black|80900|m
-S26 Ultra 12/256 Cobalt Violet|80700|k
-S26 Ultra 12/256 Cobalt Violet|80700|r
-S26 Ultra 12/256 Sky Blue|80700|z
-S26 Ultra 12/256 White|80900|z
-S26 Ultra 12/256 White|81200|k
-S26 Ultra 12/512 Cobalt Violet|93900|z
-S26 Ultra 12/512 Cobalt Violet|94400|k
-S26 Ultra 12/512 Sky Blue|93400|k
-S26 Ultra 12/512 White|93600|z
-S26 Ultra 12/512 White|93700|k
-S26 Ultra 16/1tb Black|117900|z
-S26 Ultra 16/1tb Cobalt Violet|117700|z
-S26 Ultra 16/1tb Sky Blue|117700|z
-S26 Ultra 16/1tb White|117700|z
+@S26 FE
+8/256 BlueBerry|44100|k
+8/256 Graphite|44400|k
+8/256 Pistachio|44100|r
+@S26
+12/256 Black|59900|k
+12/256 Cobalt Violet|58900|k
+12/256 Pink Gold|59700|i
+12/256 Silver|59700|i
+12/256 Sky Blue|58700|k
+12/256 White|59400|z
+12/256 White|58900|i
+12/512 Black|69900|z
+12/512 Cobalt Violet|69300|k
+12/512 White|69300|k
+@S26+
+12/256 Black|70600|z
+12/256 Cobalt Violet|69400|z
+12/256 Sky Blue|68900|k
+12/256 White|68900|k
+12/512 Black|74900|k
+12/512 Cobalt Violet|75400|k
+12/512 Sky Blue|75700|z
+12/512 White|75900|k
+@S26 Ultra
+12/256 Black|81400|z
+12/256 Black|81500|k
+12/256 Black|80900|m
+12/256 Cobalt Violet|80700|k
+12/256 Cobalt Violet|80700|r
+12/256 Sky Blue|80700|z
+12/256 White|80900|z
+12/256 White|81200|k
+12/512 Cobalt Violet|93900|z
+12/512 Cobalt Violet|94400|k
+12/512 Sky Blue|93400|k
+12/512 White|93600|z
+12/512 White|93700|k
+16/1tb Black|117900|z
+16/1tb Cobalt Violet|117700|z
+16/1tb Sky Blue|117700|z
+16/1tb White|117700|z
 #Z Flip · Fold
-Z Flip8 12/512 Cream|81400|z
-Z Flip8 12/512 Cream|81900|k
-Z Flip8 12/512 Graphite|78600|z
-Z Fold8 12/512 Cream|120900|z
-Z Fold8 12/512 Cream|121400|k
-Z Fold8 12/512 Graphite|121900|d
-Z Fold8 12/512 Lavender|120400|d
-Z Fold8 Ultra 12/256 Cream|112900|z
-Z Fold8 Ultra 12/256 Graphite|114400|z
-Z Fold8 Ultra 12/256 Graphite|114400|k
-Z Fold8 Ultra 12/256 Violet|114600|z
-Z Fold8 Ultra 12/512 Cream|132400|k
-Z Fold8 Ultra 12/512 Graphite|134900|z
-Z Fold8 Ultra 12/512 Violet|132400|z
+@Z Flip8
+12/512 Cream|81400|z
+12/512 Cream|81900|k
+12/512 Graphite|78600|z
+@Z Fold8
+12/512 Cream|120900|z
+12/512 Cream|121400|k
+12/512 Graphite|121900|d
+12/512 Lavender|120400|d
+@Z Fold8 Ultra
+12/256 Cream|112900|z
+12/256 Graphite|114400|z
+12/256 Graphite|114400|k
+12/256 Violet|114600|z
+12/512 Cream|132400|k
+12/512 Graphite|134900|z
+12/512 Violet|132400|z
 #Планшеты
-Tab A11 4/64 Silver LTE X135|11900|k
-Tab A11 4/64 Gray LTE X135|11900|k
-Tab A11 4/64GB Gray Wi-Fi|10700|k
-Tab A11 8/128GB Gray Wi-Fi|14700|k
-Tab A11 8/128GB Gray LTE|16700|k
-Tab S10 Lite 5G 8/256GB Coral Red|38500|r
+@Tab A11
+4/64 Silver LTE X135|11900|k
+4/64 Gray LTE X135|11900|k
+4/64GB Gray Wi-Fi|10700|k
+8/128GB Gray Wi-Fi|14700|k
+8/128GB Gray LTE|16700|k
+@Tab S10 Lite
+5G 8/256GB Coral Red|38500|r
 `;
 
-  const IC = {
-    phone: '<rect x="4" y="2" width="16" height="28" rx="3"/><line x1="10" y1="26" x2="14" y2="26"/>',
-    flip: '<rect x="6" y="2" width="12" height="28" rx="3"/><line x1="6" y1="16" x2="18" y2="16"/>',
-    fold: '<rect x="2" y="3" width="9" height="26" rx="2"/><rect x="13" y="3" width="9" height="26" rx="2"/>',
-    tab: '<rect x="3" y="4" width="26" height="16" rx="2"/><line x1="14" y1="17" x2="18" y2="17"/>'
-  };
-  function icon(it) {
-    let k = "phone", vb = "0 0 24 32", w = 20, h = 27;
-    if (it.c === 4) { k = "tab"; vb = "0 0 32 24"; w = 28; h = 21; }
-    else if (it.c === 3) { k = it.n.indexOf("Fold") > -1 ? "fold" : "flip"; }
-    return '<svg viewBox="' + vb + '" width="' + w + '" height="' + h + '" fill="none" stroke="currentColor" stroke-width="1.2">' + IC[k] + "</svg>";
-  }
-
-  const cats = [];
-  const items = [];
+  const cats = [], groups = [], items = [];
+  let ci = -1, gi = -1;
   DATA.trim().split("\n").forEach(function (l) {
     l = l.trim();
     if (!l) return;
-    if (l[0] === "#") { cats.push(l.slice(1)); return; }
+    if (l[0] === "#") { cats.push(l.slice(1)); ci = cats.length - 1; return; }
+    if (l[0] === "@") { groups.push({ c: ci, r: l.slice(1), m: "Galaxy " + l.slice(1), v: [] }); gi = groups.length - 1; return; }
     const p = l.split("|");
-    const m = p[0].match(/^(.*?)\s+(\d+\/\d+.*)$/);
-    items.push({
-      c: cats.length - 1,
-      n: "Samsung " + p[0],
-      m: "Galaxy " + (m ? m[1] : p[0]),
-      s: m ? m[2] : "",
-      p: Number(p[1]),
-      f: FL[p[2]] || ""
-    });
+    items.push({ g: gi, n: "Samsung " + groups[gi].r + " " + p[0], s: p[0], p: Number(p[1]), f: FL[p[2]] || "" });
+    groups[gi].v.push(items.length - 1);
   });
+
+  const SK = "mm_cart_v2";
+  function key(i) { return items[i].n + "|" + items[i].f + "|" + items[i].p; }
   const qty = items.map(function () { return 0; });
-  let cat = -1;
+  try {
+    const s = JSON.parse(localStorage.getItem(SK) || "{}");
+    items.forEach(function (it, i) { qty[i] = s[key(i)] || 0; });
+  } catch (e) {}
+  function save() {
+    try {
+      const o = {};
+      qty.forEach(function (x, i) { if (x) o[key(i)] = x; });
+      localStorage.setItem(SK, JSON.stringify(o));
+    } catch (e) {}
+  }
+
+  let cat = -1, W = [], srch = false, sending = false;
+  const opn = {};
 
   function fmt(n) { return n.toLocaleString("ru-RU"); }
+  function vr(n) {
+    const a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return "вариант";
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "варианта";
+    return "вариантов";
+  }
 
   function tabs() {
     let h = '<button class="tab' + (cat === -1 ? " on" : "") + '" onclick="sec(-1)">Все</button>';
@@ -250,65 +287,112 @@ Tab S10 Lite 5G 8/256GB Coral Red|38500|r
     });
     document.getElementById("tabs").innerHTML = h;
   }
-
   function sec(i) { cat = i; tabs(); chiz(); window.scrollTo(0, 0); }
 
+  function vis(g) {
+    return groups[g].v.filter(function (i) {
+      if (!W.length) return true;
+      const h = (groups[g].m + " " + items[i].n).toLowerCase();
+      return W.every(function (t) { return h.indexOf(t) > -1; });
+    });
+  }
+
+  function body(g) {
+    return vis(g).map(function (i) {
+      const it = items[i];
+      return '<div class="v' + (qty[i] ? " sel" : "") + '" id="v' + i + '"><div class="vi"><div class="vs">' + it.s +
+        '</div><div class="vp"><b>' + fmt(it.p) + " ₽</b>" + it.f + '</div></div><div class="ctl">' +
+        '<button onclick="olib(' + i + ')">−</button><span class="q" id="q' + i + '">' + qty[i] +
+        '</span><button class="p" onclick="qosh(' + i + ')">+</button></div></div>';
+    }).join("");
+  }
+
   function chiz() {
-    const w = document.getElementById("qidir").value.toLowerCase().split(/\s+/).filter(Boolean);
+    W = document.getElementById("qidir").value.toLowerCase().split(/\s+/).filter(Boolean);
+    srch = W.length > 0;
     let h = "", last = -1;
-    items.forEach(function (it, i) {
-      if (cat !== -1 && it.c !== cat) return;
-      const nm = it.n.toLowerCase();
-      if (!w.every(function (t) { return nm.includes(t); })) return;
-      if (cat === -1 && it.c !== last) { h += '<div class="h">' + cats[it.c] + "</div>"; last = it.c; }
-      h += '<div class="row' + (qty[i] ? " sel" : "") + '" id="r' + i + '">' +
-        '<div class="th">' + icon(it) + "</div>" +
-        '<div class="info"><div class="model">' + it.m + '</div><div class="spec">' + it.s + "</div>" +
-        '<div class="price">' + fmt(it.p) + ' ₽<span class="flag">' + it.f + "</span></div></div>" +
-        '<div class="ctl"><button onclick="olib(' + i + ')">−</button>' +
-        '<span class="q" id="q' + i + '">' + qty[i] + "</span>" +
-        '<button class="p" onclick="qosh(' + i + ')">+</button></div></div>';
+    groups.forEach(function (gr, g) {
+      if (cat !== -1 && gr.c !== cat) return;
+      const v = vis(g);
+      if (!v.length) return;
+      if (cat === -1 && gr.c !== last) { h += '<div class="h">' + cats[gr.c] + "</div>"; last = gr.c; }
+      const mn = Math.min.apply(null, v.map(function (i) { return items[i].p; }));
+      const op = srch || opn[g];
+      h += '<div class="g' + (op ? " open" : "") + '" id="g' + g + '"><button class="gh" onclick="tog(' + g + ')">' +
+        '<div class="gt"><div class="gn">' + gr.m + '</div><div class="gs">' + v.length + " " + vr(v.length) + " · " +
+        (v.length > 1 ? "от " : "") + fmt(mn) + ' ₽</div></div><span class="bdg" id="b' + g + '"></span><span class="chev"></span></button>' +
+        '<div class="gb" id="gb' + g + '">' + (op ? body(g) : "") + "</div></div>";
     });
     document.getElementById("royxat").innerHTML = h || '<div class="empty">Ничего не найдено</div>';
+    badges();
     bar();
+  }
+
+  function tog(g) {
+    if (srch) return;
+    opn[g] = !opn[g];
+    document.getElementById("g" + g).classList.toggle("open", !!opn[g]);
+    document.getElementById("gb" + g).innerHTML = opn[g] ? body(g) : "";
+    hap();
+  }
+
+  function badges() {
+    groups.forEach(function (gr, g) {
+      const b = document.getElementById("b" + g);
+      if (!b) return;
+      let s = 0;
+      gr.v.forEach(function (i) { s += qty[i]; });
+      b.textContent = s;
+      b.style.display = s ? "block" : "none";
+    });
   }
 
   function upd(i) {
     const q = document.getElementById("q" + i);
     if (q) q.textContent = qty[i];
-    const r = document.getElementById("r" + i);
+    const r = document.getElementById("v" + i);
     if (r) r.classList.toggle("sel", qty[i] > 0);
-    bar();
+    badges(); bar(); save(); hap();
   }
-
   function qosh(i) { qty[i] += 1; upd(i); }
   function olib(i) { if (qty[i] > 0) { qty[i] -= 1; upd(i); } }
+  function clr() { qty.fill(0); save(); chiz(); hap(); }
 
   function bar() {
     let t = 0, c = 0;
     qty.forEach(function (x, i) { t += x * items[i].p; c += x; });
     document.getElementById("cnt").textContent = c ? "Выбрано: " + c + " шт." : "Корзина пуста";
     document.getElementById("tot").textContent = c ? fmt(t) + " ₽" : "";
+    document.getElementById("clr").style.display = c ? "inline" : "none";
     document.getElementById("btn").classList.toggle("off", !c);
   }
 
   function buyurtma() {
+    if (sending) return;
     const sel = [];
     let t = 0, c = 0;
     qty.forEach(function (x, i) {
-      if (x > 0) {
-        sel.push([items[i].n + " " + items[i].f, x, items[i].p]);
-        t += x * items[i].p;
-        c += x;
-      }
+      if (x > 0) { sel.push([items[i].n + " " + items[i].f, x, items[i].p]); t += x * items[i].p; c += x; }
     });
-    if (!sel.length) { alert("Корзина пуста"); return; }
+    if (!c) { say("Корзина пуста"); return; }
     const s = JSON.stringify({ soni: c, jami: t, items: sel });
-    if (new TextEncoder().encode(s).length > 4000) {
-      alert("Заказ слишком большой. Разделите его на два.");
-      return;
-    }
-    tg.sendData(s);
+    if (new TextEncoder().encode(s).length > 4000) { say("Заказ слишком большой. Разделите его на два."); return; }
+    const go = function (ok) {
+      if (!ok) return;
+      sending = true;
+      const b = document.getElementById("btn");
+      b.textContent = "Отправляем…";
+      try { localStorage.removeItem(SK); } catch (e) {}
+      tg.sendData(s);
+      setTimeout(function () {
+        sending = false;
+        b.textContent = "Оформить заказ";
+        save();
+      }, 5000);
+    };
+    const msg = "Отправить заказ?\n" + c + " шт. на сумму " + fmt(t) + " ₽";
+    if (tg.showConfirm) { try { tg.showConfirm(msg, go); return; } catch (e) {} }
+    go(confirm(msg));
   }
 
   tabs();
