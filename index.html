@@ -2,80 +2,140 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-  body {
-    font-family: sans-serif;
-    background: #f2f2f2;
-    padding: 16px;
-  }
-  .card {
-    background: white;
-    border-radius: 12px;
-    padding: 16px;
-    max-width: 300px;
-  }
-  .price {
-    color: green;
-    font-size: 20px;
-    font-weight: bold;
-  }
-  button {
-    background: #2a9df4;
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 8px;
-    width: 100%;
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .qizil {
-    background: #e74c3c;
-  }
-  .yashil {
-    background: #27ae60;
-  }
+  body { font-family: sans-serif; background: #f2f2f2; margin: 0; padding: 12px 12px 90px; }
+  #qidir { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 10px; }
+  .row { background: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .info { flex: 1; }
+  .name { font-size: 15px; }
+  .price { color: green; font-weight: bold; font-size: 15px; }
+  .ctl { display: flex; align-items: center; gap: 8px; }
+  .ctl button { width: 34px; height: 34px; border: none; border-radius: 8px; background: #2a9df4; color: #fff; font-size: 20px; }
+  .ctl .m { background: #e74c3c; }
+  .q { min-width: 18px; text-align: center; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 10px 12px; box-shadow: 0 -2px 8px rgba(0,0,0,.15); }
+  #btn { width: 100%; padding: 14px; font-size: 16px; border: none; border-radius: 8px; background: #27ae60; color: #fff; }
 </style>
 
-<div class="card">
-  <h2>Mahsulot nomi</h2>
-  <p class="price">1500 ₽</p>
-  <button onclick="qosh()">Savatga</button>
-  <button class="qizil" onclick="olib()">Olib tashlash</button>
-  <p id="savat">Savatda: 0 ta</p>
-  <p id="jami">Jami: 0 ₽</p>
-  <button class="yashil" onclick="buyurtma()">Buyurtma berish</button>
-</div>
+<input id="qidir" placeholder="Qidiruv: A57, S25, Blue..." oninput="chiz()">
+<div id="royxat"></div>
+<div id="bar"><button id="btn" onclick="buyurtma()">Buyurtma berish</button></div>
 
 <script>
   const tg = window.Telegram.WebApp;
   tg.ready();
   tg.expand();
 
-  let soni = 0;
-  let narx = 1500;
+  const DATA = `
+Samsung A07S 4/64 Black|10300|🇰🇿
+Samsung A07S 4/64 Green|10300|🇰🇿
+Samsung A07S 4/64 Violet|10300|🇦🇪🇿🇦
+Samsung A07S 4/64 Violet|10300|🇰🇿
+Samsung A07 4/128GB Black|11900|🇦🇪
+Samsung A07 4/128GB Green|11900|🇦🇪
+Samsung A07S 4/128 Green|11550|🇰🇿
+Samsung A08 6/128 Green|15600|🇰🇿
+Samsung A17 4/128 Black|15300|🇦🇪🇿🇦
+Samsung A17 4/128 Blue|15500|🇦🇪🇿🇦
+Samsung A17 4/128 Gray|15300|🇦🇪🇿🇦
+Samsung A17 8/256 Black|20000|🇲🇾
+Samsung A17 8/256 Blue|20000|🇲🇾
+Samsung A17 8/256 Gray|20000|🇲🇾
+Samsung A18 4/128 Blue|16300|🇰🇿
+Samsung A18 4/128 Silver|16500|🇦🇪🇿🇦
+Samsung A18 8/256 Black|22900|🇰🇿
+Samsung A18 8/256 Blue|22900|🇰🇿
+Samsung A18 8/256 Silver|22900|🇰🇿
+Samsung A27 6/128 Blue 5G|21800|🇦🇪🇿🇦
+Samsung A27 6/128 Pink 5G|21100|🇷🇺
+Samsung A27 8/256 Black 5G|24900|🇲🇾
+Samsung A27 8/256 Blue 5G|24900|🇲🇾
+Samsung A27 8/256 Pink 5G|26800|🇷🇺
+Samsung A36 8/256GB Black|25200|🇦🇪
+Samsung A36 8/256GB Lavander|25200|🇦🇪
+Samsung A36 8/256GB White|25200|🇦🇪
+Samsung A36 8/256GB Lime|25200|🇦🇪
+Samsung A37 8/128 Charcoal 5G|25300|🇦🇪🇿🇦
+Samsung A37 8/128 Charcoal 5G|25300|🇷🇺
+Samsung A37 8/128 Lavender 5G|25300|🇦🇪🇿🇦
+Samsung A37 8/128 Lavender 5G|25300|🇷🇺
+Samsung A37 8/128 White 5G|24900|🇰🇿
+Samsung A37 8/256 Charcoal 5G|28900|🇰🇿
+Samsung A37 12/256 GrayGreen 5G|29800|🇲🇾
+Samsung A57 8/128 Gray 5G|29700|🇷🇺
+Samsung A57 8/128 Icyblue 5G|29200|🇦🇪🇿🇦
+Samsung A57 8/128 Icyblue 5G|29300|🇰🇿
+Samsung A57 8/128 Lilac 5G|29300|🇰🇿
+Samsung A57 8/128 Navi 5G|29500|🇦🇪🇿🇦
+Samsung A57 8/256 Gray 5G|34200|🇷🇺
+Samsung A57 8/256 Lilac 5G|35100|🇷🇺
+Samsung A57 12/256 Gray 5G|39300|🇮🇩
+Samsung A57 12/256 Icyblue 5G|39300|🇮🇩
+Samsung A57 12/256 Lilac 5G|39500|🇮🇩
+Samsung A57 12/256 Navi 5G|39000|🇮🇩
+Samsung A57 12/512 Gray 5G|40900|🇲🇾
+Samsung A57 12/512 Icyblue 5G|42500|🇦🇪🇿🇦
+Samsung A57 12/512 Navi 5G|40000|🇲🇾
+Samsung S25 FE 8/128 Jet Black 5G|37700|🇮🇳
+Samsung S25 FE 8/128 Navi 5G|37700|🇮🇳
+Samsung S25 FE 8/256 Jet Black 5G|42300|🇮🇳
+Samsung S25 FE 8/256 White 5G|44600|🇦🇪🇿🇦
+Samsung S25 12/256 Ice Blue 5G|49700|🇮🇳
+Samsung S25 12/256 Mint 5G|48900|🇮🇳
+Samsung S25 12/256 Navi 5G|49900|🇮🇳
+Samsung S25 12/256 Silver 5G|48700|🇮🇳
+Samsung S25 Ultra 12/256 Black 5G|69400|🇦🇪🇿🇦
+Samsung S25 Ultra 12/256 Gray 5G|69400|🇦🇪🇿🇦
+Samsung S25 Ultra 12/256 SilverBlue 5G|68700|🇦🇪🇿🇦
+Samsung S25 Ultra 12/256 WhiteSilver 5G|68900|🇦🇪🇿🇦
+Samsung S25 Ultra 12/512 Black 5G|72700|🇦🇪🇿🇦
+Samsung S25 Ultra 12/512 Gray 5G|73400|🇦🇪🇿🇦
+Samsung S25 Ultra 12/512 Jet Black 5G|75700|🇦🇪🇿🇦
+Samsung S25 Ultra 12/1tb Black 5G|79100|🇦🇪🇿🇦
+`;
 
-  function yangila() {
-    document.getElementById("savat").textContent = "Savatda: " + soni + " ta";
-    document.getElementById("jami").textContent = "Jami: " + (soni * narx) + " ₽";
+  const items = DATA.trim().split("\n").map(function (l) {
+    const p = l.split("|");
+    return { n: p[0].trim(), p: Number(p[1]), f: (p[2] || "").trim() };
+  });
+  const qty = items.map(function () { return 0; });
+
+  function chiz() {
+    const s = document.getElementById("qidir").value.toLowerCase();
+    let h = "";
+    items.forEach(function (it, i) {
+      if (s && !(it.n + " " + it.f).toLowerCase().includes(s)) return;
+      h += '<div class="row"><div class="info"><div class="name">' + it.n + " " + it.f +
+        '</div><div class="price">' + it.p + ' ₽</div></div><div class="ctl">' +
+        '<button class="m" onclick="olib(' + i + ')">−</button>' +
+        '<span class="q">' + qty[i] + "</span>" +
+        '<button onclick="qosh(' + i + ')">+</button></div></div>';
+    });
+    document.getElementById("royxat").innerHTML = h;
+
+    let t = 0, c = 0;
+    qty.forEach(function (x, i) { t += x * items[i].p; c += x; });
+    document.getElementById("btn").textContent =
+      c ? "Buyurtma berish: " + c + " ta, " + t + " ₽" : "Buyurtma berish";
   }
 
-  function qosh() {
-    soni = soni + 1;
-    yangila();
-  }
-
-  function olib() {
-    if (soni > 0) {
-      soni = soni - 1;
-    }
-    yangila();
-  }
+  function qosh(i) { qty[i] += 1; chiz(); }
+  function olib(i) { if (qty[i] > 0) qty[i] -= 1; chiz(); }
 
   function buyurtma() {
-    if (soni === 0) {
-      alert("Savat bo'sh");
-      return;
-    }
-    tg.sendData(JSON.stringify({ soni: soni, jami: soni * narx }));
+    const sel = [];
+    let t = 0, c = 0;
+    qty.forEach(function (x, i) {
+      if (x > 0) {
+        sel.push([items[i].n + " " + items[i].f, x, items[i].p]);
+        t += x * items[i].p;
+        c += x;
+      }
+    });
+    if (!sel.length) { alert("Savat bo'sh"); return; }
+    const s = JSON.stringify({ soni: c, jami: t, items: sel });
+    if (s.length > 3000) { alert("Buyurtma juda katta, ikkiga bo'lib bering"); return; }
+    tg.sendData(s);
   }
-      </script>
+
+  chiz();
+</script>
