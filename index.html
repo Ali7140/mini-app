@@ -1,125 +1,265 @@
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
-  body { font-family: sans-serif; background: #f2f2f2; margin: 0; padding: 12px 12px 90px; }
-  #qidir { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 10px; }
-  .row { background: #fff; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-  .info { flex: 1; }
-  .name { font-size: 15px; }
-  .price { color: green; font-weight: bold; font-size: 15px; }
-  .ctl { display: flex; align-items: center; gap: 8px; }
-  .ctl button { width: 34px; height: 34px; border: none; border-radius: 8px; background: #2a9df4; color: #fff; font-size: 20px; }
-  .ctl .m { background: #e74c3c; }
-  .q { min-width: 18px; text-align: center; }
-  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; padding: 10px 12px; box-shadow: 0 -2px 8px rgba(0,0,0,.15); }
-  #btn { width: 100%; padding: 14px; font-size: 16px; border: none; border-radius: 8px; background: #27ae60; color: #fff; }
+  :root { --bg:#0b0b0d; --card:#141418; --line:#26262d; --gold:#c9a45c; --gold2:#ecd79c; --txt:#f4efe4; --mut:#8f8b82; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:var(--bg); color:var(--txt); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; padding-bottom:120px; }
+  header { text-align:center; padding:26px 16px 14px; }
+  .brand { font-family:Georgia,"Times New Roman",serif; font-size:28px; letter-spacing:6px; color:var(--gold2); text-transform:uppercase; }
+  .sub { font-size:10px; letter-spacing:4px; color:var(--mut); margin-top:6px; text-transform:uppercase; }
+  .line { width:48px; height:1px; background:var(--gold); margin:14px auto 0; }
+  .wrap { padding:0 14px; }
+  #qidir { width:100%; padding:13px 16px; font-size:15px; color:var(--txt); background:var(--card); border:1px solid var(--line); border-radius:12px; outline:none; }
+  #qidir:focus { border-color:var(--gold); }
+  #chips { display:flex; gap:8px; overflow-x:auto; padding:12px 14px; scrollbar-width:none; }
+  #chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; padding:8px 16px; border-radius:20px; border:1px solid var(--line); background:transparent; color:var(--mut); font-size:13px; letter-spacing:.5px; }
+  .chip.on { background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#1a1405; border-color:transparent; font-weight:600; }
+  .row { display:flex; align-items:center; gap:10px; padding:13px 14px; margin-bottom:9px; background:var(--card); border:1px solid var(--line); border-radius:16px; animation:in .3s ease both; transition:border-color .2s; }
+  .row.sel { border-color:var(--gold); }
+  .info { flex:1; min-width:0; }
+  .model { font-family:Georgia,serif; font-size:17px; }
+  .spec { font-size:12.5px; color:var(--mut); margin-top:3px; }
+  .price { margin-top:7px; color:var(--gold2); font-weight:600; font-size:15px; letter-spacing:.3px; }
+  .flag { margin-left:6px; font-size:13px; }
+  .ctl { display:flex; align-items:center; gap:9px; }
+  .ctl button { width:34px; height:34px; border-radius:50%; border:1px solid var(--gold); background:transparent; color:var(--gold2); font-size:19px; line-height:1; padding:0; }
+  .ctl button.p { background:var(--gold); color:#1a1405; }
+  .ctl button:active { transform:scale(.9); }
+  .q { min-width:18px; text-align:center; font-size:15px; }
+  .empty { text-align:center; color:var(--mut); padding:40px 0; }
+  #bar { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px)); background:rgba(11,11,13,.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-top:1px solid var(--line); }
+  #sum { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--mut); margin-bottom:9px; letter-spacing:.5px; }
+  #tot { color:var(--gold2); font-size:17px; font-weight:600; }
+  #btn { width:100%; padding:15px; border:none; border-radius:14px; font-size:14px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#1a1405; background:linear-gradient(135deg,var(--gold2),var(--gold)); }
+  #btn:active { transform:scale(.98); }
+  @keyframes in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
 </style>
 
-<input id="qidir" placeholder="Qidiruv: A57, S25, Blue..." oninput="chiz()">
-<div id="royxat"></div>
-<div id="bar"><button id="btn" onclick="buyurtma()">Buyurtma berish</button></div>
+<header>
+  <div class="brand">MiOptMos</div>
+  <div class="sub">Original electronics</div>
+  <div class="line"></div>
+</header>
+<div class="wrap"><input id="qidir" placeholder="Qidiruv: A57, S26 Ultra, Blue..." oninput="chiz()"></div>
+<div id="chips"></div>
+<div class="wrap" id="royxat"></div>
+<div id="bar">
+  <div id="sum"><span id="cnt">Savat bo’sh</span><span id="tot"></span></div>
+  <button id="btn" onclick="buyurtma()">Buyurtma berish</button>
+</div>
 
 <script>
   const tg = window.Telegram.WebApp;
   tg.ready();
   tg.expand();
+  try { tg.setHeaderColor("#0b0b0d"); tg.setBackgroundColor("#0b0b0d"); } catch (e) {}
+
+  const FL = { k:"🇰🇿", u:"🇦🇪", z:"🇦🇪🇿🇦", r:"🇷🇺", i:"🇮🇳", m:"🇲🇾", d:"🇮🇩" };
 
   const DATA = `
-Samsung A07S 4/64 Black|10300|🇰🇿
-Samsung A07S 4/64 Green|10300|🇰🇿
-Samsung A07S 4/64 Violet|10300|🇦🇪🇿🇦
-Samsung A07S 4/64 Violet|10300|🇰🇿
-Samsung A07 4/128GB Black|11900|🇦🇪
-Samsung A07 4/128GB Green|11900|🇦🇪
-Samsung A07S 4/128 Green|11550|🇰🇿
-Samsung A08 6/128 Green|15600|🇰🇿
-Samsung A17 4/128 Black|15300|🇦🇪🇿🇦
-Samsung A17 4/128 Blue|15500|🇦🇪🇿🇦
-Samsung A17 4/128 Gray|15300|🇦🇪🇿🇦
-Samsung A17 8/256 Black|20000|🇲🇾
-Samsung A17 8/256 Blue|20000|🇲🇾
-Samsung A17 8/256 Gray|20000|🇲🇾
-Samsung A18 4/128 Blue|16300|🇰🇿
-Samsung A18 4/128 Silver|16500|🇦🇪🇿🇦
-Samsung A18 8/256 Black|22900|🇰🇿
-Samsung A18 8/256 Blue|22900|🇰🇿
-Samsung A18 8/256 Silver|22900|🇰🇿
-Samsung A27 6/128 Blue 5G|21800|🇦🇪🇿🇦
-Samsung A27 6/128 Pink 5G|21100|🇷🇺
-Samsung A27 8/256 Black 5G|24900|🇲🇾
-Samsung A27 8/256 Blue 5G|24900|🇲🇾
-Samsung A27 8/256 Pink 5G|26800|🇷🇺
-Samsung A36 8/256GB Black|25200|🇦🇪
-Samsung A36 8/256GB Lavander|25200|🇦🇪
-Samsung A36 8/256GB White|25200|🇦🇪
-Samsung A36 8/256GB Lime|25200|🇦🇪
-Samsung A37 8/128 Charcoal 5G|25300|🇦🇪🇿🇦
-Samsung A37 8/128 Charcoal 5G|25300|🇷🇺
-Samsung A37 8/128 Lavender 5G|25300|🇦🇪🇿🇦
-Samsung A37 8/128 Lavender 5G|25300|🇷🇺
-Samsung A37 8/128 White 5G|24900|🇰🇿
-Samsung A37 8/256 Charcoal 5G|28900|🇰🇿
-Samsung A37 12/256 GrayGreen 5G|29800|🇲🇾
-Samsung A57 8/128 Gray 5G|29700|🇷🇺
-Samsung A57 8/128 Icyblue 5G|29200|🇦🇪🇿🇦
-Samsung A57 8/128 Icyblue 5G|29300|🇰🇿
-Samsung A57 8/128 Lilac 5G|29300|🇰🇿
-Samsung A57 8/128 Navi 5G|29500|🇦🇪🇿🇦
-Samsung A57 8/256 Gray 5G|34200|🇷🇺
-Samsung A57 8/256 Lilac 5G|35100|🇷🇺
-Samsung A57 12/256 Gray 5G|39300|🇮🇩
-Samsung A57 12/256 Icyblue 5G|39300|🇮🇩
-Samsung A57 12/256 Lilac 5G|39500|🇮🇩
-Samsung A57 12/256 Navi 5G|39000|🇮🇩
-Samsung A57 12/512 Gray 5G|40900|🇲🇾
-Samsung A57 12/512 Icyblue 5G|42500|🇦🇪🇿🇦
-Samsung A57 12/512 Navi 5G|40000|🇲🇾
-Samsung S25 FE 8/128 Jet Black 5G|37700|🇮🇳
-Samsung S25 FE 8/128 Navi 5G|37700|🇮🇳
-Samsung S25 FE 8/256 Jet Black 5G|42300|🇮🇳
-Samsung S25 FE 8/256 White 5G|44600|🇦🇪🇿🇦
-Samsung S25 12/256 Ice Blue 5G|49700|🇮🇳
-Samsung S25 12/256 Mint 5G|48900|🇮🇳
-Samsung S25 12/256 Navi 5G|49900|🇮🇳
-Samsung S25 12/256 Silver 5G|48700|🇮🇳
-Samsung S25 Ultra 12/256 Black 5G|69400|🇦🇪🇿🇦
-Samsung S25 Ultra 12/256 Gray 5G|69400|🇦🇪🇿🇦
-Samsung S25 Ultra 12/256 SilverBlue 5G|68700|🇦🇪🇿🇦
-Samsung S25 Ultra 12/256 WhiteSilver 5G|68900|🇦🇪🇿🇦
-Samsung S25 Ultra 12/512 Black 5G|72700|🇦🇪🇿🇦
-Samsung S25 Ultra 12/512 Gray 5G|73400|🇦🇪🇿🇦
-Samsung S25 Ultra 12/512 Jet Black 5G|75700|🇦🇪🇿🇦
-Samsung S25 Ultra 12/1tb Black 5G|79100|🇦🇪🇿🇦
+#Galaxy A
+A07S 4/64 Black|10300|k
+A07S 4/64 Green|10300|k
+A07S 4/64 Violet|10300|z
+A07S 4/64 Violet|10300|k
+A07 4/128GB Black|11900|u
+A07 4/128GB Green|11900|u
+A07S 4/128 Green|11550|k
+A08 6/128 Green|15600|k
+A17 4/128 Black|15300|z
+A17 4/128 Blue|15500|z
+A17 4/128 Gray|15300|z
+A17 8/256 Black|20000|m
+A17 8/256 Blue|20000|m
+A17 8/256 Gray|20000|m
+A18 4/128 Blue|16300|k
+A18 4/128 Silver|16500|z
+A18 8/256 Black|22900|k
+A18 8/256 Blue|22900|k
+A18 8/256 Silver|22900|k
+A27 6/128 Blue 5G|21800|z
+A27 6/128 Pink 5G|21100|r
+A27 8/256 Black 5G|24900|m
+A27 8/256 Blue 5G|24900|m
+A27 8/256 Pink 5G|26800|r
+A36 8/256GB Black|25200|u
+A36 8/256GB Lavander|25200|u
+A36 8/256GB White|25200|u
+A36 8/256GB Lime|25200|u
+A37 8/128 Charcoal 5G|25300|z
+A37 8/128 Charcoal 5G|25300|r
+A37 8/128 Lavender 5G|25300|z
+A37 8/128 Lavender 5G|25300|r
+A37 8/128 White 5G|24900|k
+A37 8/256 Charcoal 5G|28900|k
+A37 12/256 GrayGreen 5G|29800|m
+A57 8/128 Gray 5G|29700|r
+A57 8/128 Icyblue 5G|29200|z
+A57 8/128 Icyblue 5G|29300|k
+A57 8/128 Lilac 5G|29300|k
+A57 8/128 Navi 5G|29500|z
+A57 8/256 Gray 5G|34200|r
+A57 8/256 Lilac 5G|35100|r
+A57 12/256 Gray 5G|39300|d
+A57 12/256 Icyblue 5G|39300|d
+A57 12/256 Lilac 5G|39500|d
+A57 12/256 Navi 5G|39000|d
+A57 12/512 Gray 5G|40900|m
+A57 12/512 Icyblue 5G|42500|z
+A57 12/512 Navi 5G|40000|m
+#Galaxy S25
+S25 FE 8/128 Jet Black 5G|37700|i
+S25 FE 8/128 Navi 5G|37700|i
+S25 FE 8/256 Jet Black 5G|42300|i
+S25 FE 8/256 White 5G|44600|z
+S25 12/256 Ice Blue 5G|49700|i
+S25 12/256 Mint 5G|48900|i
+S25 12/256 Navi 5G|49900|i
+S25 12/256 Silver 5G|48700|i
+S25 Ultra 12/256 Black 5G|69400|z
+S25 Ultra 12/256 Gray 5G|69400|z
+S25 Ultra 12/256 SilverBlue 5G|68700|z
+S25 Ultra 12/256 WhiteSilver 5G|68900|z
+S25 Ultra 12/512 Black 5G|72700|z
+S25 Ultra 12/512 Gray 5G|73400|z
+S25 Ultra 12/512 Jet Black 5G|75700|z
+S25 Ultra 12/1tb Black 5G|79100|z
+S25 Ultra 12/1tb Gray 5G|78700|z
+S25 Ultra 12/1tb SilverBlue 5G|78700|z
+S25 Ultra 12/1tb WhiteSilver 5G|78900|z
+#Galaxy S26
+S26 FE 8/256 BlueBerry|44100|k
+S26 FE 8/256 Graphite|44400|k
+S26 FE 8/256 Pistachio|44100|r
+S26 12/256 Black|59900|k
+S26 12/256 Cobalt Violet|58900|k
+S26 12/256 Pink Gold|59700|i
+S26 12/256 Silver|59700|i
+S26 12/256 Sky Blue|58700|k
+S26 12/256 White|59400|z
+S26 12/256 White|58900|i
+S26 12/512 Black|69900|z
+S26 12/512 Cobalt Violet|69300|k
+S26 12/512 White|69300|k
+S26+ 12/256 Black|70600|z
+S26+ 12/256 Cobalt Violet|69400|z
+S26+ 12/256 Sky Blue|68900|k
+S26+ 12/256 White|68900|k
+S26+ 12/512 Black|74900|k
+S26+ 12/512 Cobalt Violet|75400|k
+S26+ 12/512 Sky Blue|75700|z
+S26+ 12/512 White|75900|k
+S26 Ultra 12/256 Black|81400|z
+S26 Ultra 12/256 Black|81500|k
+S26 Ultra 12/256 Black|80900|m
+S26 Ultra 12/256 Cobalt Violet|80700|k
+S26 Ultra 12/256 Cobalt Violet|80700|r
+S26 Ultra 12/256 Sky Blue|80700|z
+S26 Ultra 12/256 White|80900|z
+S26 Ultra 12/256 White|81200|k
+S26 Ultra 12/512 Cobalt Violet|93900|z
+S26 Ultra 12/512 Cobalt Violet|94400|k
+S26 Ultra 12/512 Sky Blue|93400|k
+S26 Ultra 12/512 White|93600|z
+S26 Ultra 12/512 White|93700|k
+S26 Ultra 16/1tb Black|117900|z
+S26 Ultra 16/1tb Cobalt Violet|117700|z
+S26 Ultra 16/1tb Sky Blue|117700|z
+S26 Ultra 16/1tb White|117700|z
+#Z Flip · Fold
+Z Flip8 12/512 Cream|81400|z
+Z Flip8 12/512 Cream|81900|k
+Z Flip8 12/512 Graphite|78600|z
+Z Fold8 12/512 Cream|120900|z
+Z Fold8 12/512 Cream|121400|k
+Z Fold8 12/512 Graphite|121900|d
+Z Fold8 12/512 Lavender|120400|d
+Z Fold8 Ultra 12/256 Cream|112900|z
+Z Fold8 Ultra 12/256 Graphite|114400|z
+Z Fold8 Ultra 12/256 Graphite|114400|k
+Z Fold8 Ultra 12/256 Violet|114600|z
+Z Fold8 Ultra 12/512 Cream|132400|k
+Z Fold8 Ultra 12/512 Graphite|134900|z
+Z Fold8 Ultra 12/512 Violet|132400|z
+#Planshetlar
+Tab A11 4/64 Silver LTE X135|11900|k
+Tab A11 4/64 Gray LTE X135|11900|k
+Tab A11 4/64GB Gray Wi-Fi|10700|k
+Tab A11 8/128GB Gray Wi-Fi|14700|k
+Tab A11 8/128GB Gray LTE|16700|k
+Tab S10 Lite 5G 8/256GB Coral Red|38500|r
 `;
 
-  const items = DATA.trim().split("\n").map(function (l) {
+  const cats = [];
+  const items = [];
+  DATA.trim().split("\n").forEach(function (l) {
+    l = l.trim();
+    if (!l) return;
+    if (l[0] === "#") { cats.push(l.slice(1)); return; }
     const p = l.split("|");
-    return { n: p[0].trim(), p: Number(p[1]), f: (p[2] || "").trim() };
+    const m = p[0].match(/^(.*?)\s+(\d+\/\d+.*)$/);
+    items.push({
+      c: cats.length - 1,
+      n: "Samsung " + p[0],
+      m: m ? m[1] : p[0],
+      s: m ? m[2] : "",
+      p: Number(p[1]),
+      f: FL[p[2]] || ""
+    });
   });
   const qty = items.map(function () { return 0; });
+  let cat = -1;
 
-  function chiz() {
-    const s = document.getElementById("qidir").value.toLowerCase();
-    let h = "";
-    items.forEach(function (it, i) {
-      if (s && !(it.n + " " + it.f).toLowerCase().includes(s)) return;
-      h += '<div class="row"><div class="info"><div class="name">' + it.n + " " + it.f +
-        '</div><div class="price">' + it.p + ' ₽</div></div><div class="ctl">' +
-        '<button class="m" onclick="olib(' + i + ')">−</button>' +
-        '<span class="q">' + qty[i] + "</span>" +
-        '<button onclick="qosh(' + i + ')">+</button></div></div>';
+  function fmt(n) { return n.toLocaleString("ru-RU"); }
+
+  function chips() {
+    let h = '<button class="chip' + (cat === -1 ? " on" : "") + '" onclick="sec(-1)">Hammasi</button>';
+    cats.forEach(function (c, i) {
+      h += '<button class="chip' + (cat === i ? " on" : "") + '" onclick="sec(' + i + ')">' + c + "</button>";
     });
-    document.getElementById("royxat").innerHTML = h;
-
-    let t = 0, c = 0;
-    qty.forEach(function (x, i) { t += x * items[i].p; c += x; });
-    document.getElementById("btn").textContent =
-      c ? "Buyurtma berish: " + c + " ta, " + t + " ₽" : "Buyurtma berish";
+    document.getElementById("chips").innerHTML = h;
   }
 
-  function qosh(i) { qty[i] += 1; chiz(); }
-  function olib(i) { if (qty[i] > 0) qty[i] -= 1; chiz(); }
+  function sec(i) { cat = i; chips(); chiz(); window.scrollTo(0, 0); }
+
+  function chiz() {
+    const w = document.getElementById("qidir").value.toLowerCase().split(/\s+/).filter(Boolean);
+    let h = "";
+    items.forEach(function (it, i) {
+      if (cat !== -1 && it.c !== cat) return;
+      const nm = it.n.toLowerCase();
+      if (!w.every(function (t) { return nm.includes(t); })) return;
+      h += '<div class="row' + (qty[i] ? " sel" : "") + '" id="r' + i + '">' +
+        '<div class="info"><div class="model">' + it.m + '</div>' +
+        '<div class="spec">' + it.s + '</div>' +
+        '<div class="price">' + fmt(it.p) + ' ₽<span class="flag">' + it.f + '</span></div></div>' +
+        '<div class="ctl"><button onclick="olib(' + i + ')">−</button>' +
+        '<span class="q" id="q' + i + '">' + qty[i] + '</span>' +
+        '<button class="p" onclick="qosh(' + i + ')">+</button></div></div>';
+    });
+    document.getElementById("royxat").innerHTML = h || '<div class="empty">Hech narsa topilmadi</div>';
+    bar();
+  }
+
+  function upd(i) {
+    const q = document.getElementById("q" + i);
+    if (q) q.textContent = qty[i];
+    const r = document.getElementById("r" + i);
+    if (r) r.classList.toggle("sel", qty[i] > 0);
+    bar();
+  }
+
+  function qosh(i) { qty[i] += 1; upd(i); }
+  function olib(i) { if (qty[i] > 0) { qty[i] -= 1; upd(i); } }
+
+  function bar() {
+    let t = 0, c = 0;
+    qty.forEach(function (x, i) { t += x * items[i].p; c += x; });
+    document.getElementById("cnt").textContent = c ? c + " ta tanlandi" : "Savat bo’sh";
+    document.getElementById("tot").textContent = c ? fmt(t) + " ₽" : "";
+  }
 
   function buyurtma() {
     const sel = [];
@@ -131,11 +271,15 @@ Samsung S25 Ultra 12/1tb Black 5G|79100|🇦🇪🇿🇦
         c += x;
       }
     });
-    if (!sel.length) { alert("Savat bo'sh"); return; }
+    if (!sel.length) { alert("Savat bo’sh"); return; }
     const s = JSON.stringify({ soni: c, jami: t, items: sel });
-    if (s.length > 3000) { alert("Buyurtma juda katta, ikkiga bo'lib bering"); return; }
+    if (new TextEncoder().encode(s).length > 4000) {
+      alert("Buyurtma juda katta, ikkiga bo’lib bering");
+      return;
+    }
     tg.sendData(s);
   }
 
+  chips();
   chiz();
 </script>
