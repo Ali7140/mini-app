@@ -166,75 +166,83 @@
 12/512 Black 5G|72700|z
 12/512 Gray 5G|73400|z
 12/512 Jet Black 5G|75700|z
+12/512 SilverBlue 5G|73900|z
 12/1tb Black 5G|79100|z
-12/1tb Gray 5G|78700|z
-12/1tb SilverBlue 5G|78700|z
+12/1tb Gray 5G|78900|z
+12/1tb SilverBlue 5G|78900|z
 12/1tb WhiteSilver 5G|78900|z
 #Galaxy S26
 @S26 FE
+8/128 BlueBerry|41400|k
+8/128 Graphite|41400|k
+8/128 Pistachio|41200|k
 8/256 BlueBerry|44100|k
-8/256 Graphite|44400|k
-8/256 Pistachio|44100|r
+8/256 Graphite|45600|k
+8/256 Pistachio|43900|k
 @S26
-12/256 Black|59900|k
-12/256 Cobalt Violet|58900|k
-12/256 Pink Gold|59700|i
-12/256 Silver|59700|i
-12/256 Sky Blue|58700|k
-12/256 White|59400|z
-12/256 White|58900|i
-12/512 Black|69900|z
-12/512 Cobalt Violet|69300|k
-12/512 White|69300|k
+12/256 Black|59400|k
+12/256 Cobalt Violet|58800|k
+12/256 Pink Gold|59200|i
+12/256 Silver|60100|i
+12/256 Sky Blue|59100|k
+12/256 White|59600|z
+12/256 White|59400|i
+12/256 White|59600|k
+12/512 Black|69400|z
+12/512 Cobalt Violet|69900|k
+12/512 White|69400|k
 @S26+
-12/256 Black|70600|z
-12/256 Cobalt Violet|69400|z
-12/256 Sky Blue|68900|k
-12/256 White|68900|k
-12/512 Black|74900|k
-12/512 Cobalt Violet|75400|k
-12/512 Sky Blue|75700|z
+12/256 Black|70900|z
+12/256 Cobalt Violet|69700|z
+12/256 Cobalt Violet|69900|k
+12/256 Sky Blue|69100|k
+12/256 White|69100|k
+12/512 Black|75100|k
+12/512 Cobalt Violet|75700|k
+12/512 Sky Blue|75400|z
 12/512 White|75900|k
 @S26 Ultra
-12/256 Black|81400|z
-12/256 Black|81500|k
+12/256 Black|81900|z
 12/256 Black|80900|m
-12/256 Cobalt Violet|80700|k
-12/256 Cobalt Violet|80700|r
-12/256 Sky Blue|80700|z
-12/256 White|80900|z
-12/256 White|81200|k
+12/256 Cobalt Violet|81200|k
+12/256 Cobalt Violet|81400|r
+12/256 Sky Blue|81300|z
+12/256 White|81900|z
+12/512 Black|93900|z
 12/512 Cobalt Violet|93900|z
-12/512 Cobalt Violet|94400|k
-12/512 Sky Blue|93400|k
-12/512 White|93600|z
-12/512 White|93700|k
-16/1tb Black|117900|z
-16/1tb Cobalt Violet|117700|z
-16/1tb Sky Blue|117700|z
-16/1tb White|117700|z
+12/512 Sky Blue|93500|k
+12/512 White|93900|z
+16/1tb Black|118400|z
+16/1tb Cobalt Violet|117900|z
+16/1tb Sky Blue|117900|z
+16/1tb White|117900|z
 #Z Flip · Fold
 @Z Flip8
+12/256 Cream|74400|k
+12/256 Graphite|70900|k
+12/256 Pink|77900|k
 12/512 Cream|81400|z
 12/512 Cream|81900|k
-12/512 Graphite|78600|z
+12/512 Graphite|78400|z
 @Z Fold8
+12/256 Graphite|105400|d
+12/256 Graphite|105900|z
+12/256 Graphite|106400|k
 12/512 Cream|120900|z
-12/512 Cream|121400|k
-12/512 Graphite|121900|d
-12/512 Lavender|120400|d
+12/512 Graphite|120400|d
 @Z Fold8 Ultra
-12/256 Cream|112900|z
-12/256 Graphite|114400|z
-12/256 Graphite|114400|k
-12/256 Violet|114600|z
-12/512 Cream|132400|k
-12/512 Graphite|134900|z
-12/512 Violet|132400|z
+12/256 Cream|113400|z
+12/256 Graphite|115100|k
+12/256 Violet|114900|z
+12/512 Cream|131900|k
+12/512 Graphite|135900|z
+12/512 Graphite|132900|m
+12/512 Violet|133400|z
+12/512 Violet|131900|m
 #Планшеты
 @Tab A11
+4/64 Gray LTE X135|11700|k
 4/64 Silver LTE X135|11900|k
-4/64 Gray LTE X135|11900|k
 4/64GB Gray Wi-Fi|10700|k
 8/128GB Gray Wi-Fi|14700|k
 8/128GB Gray LTE|16700|k
@@ -388,7 +396,8 @@
         sending = false;
         b.textContent = "Оформить заказ";
         save();
-      }, 5000);
+        say("Заказ не отправлен. Закройте каталог и откройте его кнопкой «🛒 Каталог» внизу чата (после команды /start).");
+      }, 3500);
     };
     const msg = "Отправить заказ?\n" + c + " шт. на сумму " + fmt(t) + " ₽";
     if (tg.showConfirm) { try { tg.showConfirm(msg, go); return; } catch (e) {} }
@@ -397,4 +406,4 @@
 
   tabs();
   chiz();
-</script>
+                                    </script>
