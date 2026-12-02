@@ -1,94 +1,5 @@
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-
-<style>
-  :root { --bg:#fff; --fg:#0a0a0a; --mut:#8c8c8c; --line:#ebebeb; }
-  :root[data-theme="dark"] { --bg:#000; --fg:#f4f4f4; --mut:#7a7a7a; --line:#1e1e1e; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { margin:0; background:var(--bg); color:var(--fg); font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif; padding-bottom:170px; font-variant-numeric:tabular-nums; }
-  .w { padding:0 20px; }
-  header { text-align:center; padding:34px 0 18px; }
-  .brand { font-size:21px; font-weight:300; letter-spacing:.45em; margin-right:-.45em; }
-  .sub { font-size:9px; letter-spacing:.38em; color:var(--mut); margin-top:10px; }
-  #warn { display:none; font-size:12px; line-height:1.5; border:1px solid var(--fg); padding:12px 14px; margin:0 20px 12px; }
-  #top { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); }
-  #qidir { display:block; width:100%; border:none; background:transparent; color:var(--fg); font-size:15px; padding:14px 0 10px; outline:none; border-radius:0; }
-  #tabs { display:flex; gap:24px; overflow-x:auto; scrollbar-width:none; margin:0 -20px; padding:0 20px; }
-  #tabs::-webkit-scrollbar { display:none; }
-  .tab { flex:none; background:none; border:none; border-bottom:1px solid transparent; color:var(--mut); font-size:11px; letter-spacing:.16em; text-transform:uppercase; padding:10px 0 12px; margin-bottom:-1px; }
-  .tab.on { color:var(--fg); border-bottom-color:var(--fg); }
-  .h { font-size:10px; letter-spacing:.34em; color:var(--mut); text-transform:uppercase; padding:26px 0 4px; }
-  .g { border-bottom:1px solid var(--line); content-visibility:auto; contain-intrinsic-size:auto 72px; }
-  .gh { width:100%; display:flex; align-items:center; gap:12px; background:none; border:none; color:inherit; text-align:left; padding:18px 0; font:inherit; }
-  .gt { flex:1; min-width:0; }
-  .gn { font-size:16px; font-weight:500; letter-spacing:.01em; }
-  .gs { font-size:12px; color:var(--mut); margin-top:5px; }
-  .bdg { display:none; min-width:22px; height:22px; border-radius:11px; background:var(--fg); color:var(--bg); font-size:12px; line-height:22px; text-align:center; padding:0 6px; }
-  .chev { width:9px; height:9px; border-right:1.2px solid var(--mut); border-bottom:1.2px solid var(--mut); transform:rotate(45deg); transition:transform .25s; margin:0 4px 3px 2px; }
-  .g.open .chev { transform:rotate(-135deg); margin-bottom:-3px; }
-  .gb { display:none; padding:0 0 10px; }
-  .g.open .gb { display:block; animation:in .25s ease both; }
-  .v { display:flex; align-items:center; gap:12px; padding:12px 0 12px 14px; margin-left:2px; border-left:1px solid var(--line); }
-  .v.sel { border-left-color:var(--fg); }
-  .vi { flex:1; min-width:0; }
-  .vs { font-size:13.5px; }
-  .vp { font-size:13px; color:var(--mut); margin-top:5px; }
-  .vp b { color:var(--fg); font-weight:500; margin-right:8px; }
-  .ctl { display:flex; align-items:center; gap:10px; }
-  .ctl button { width:32px; height:32px; border-radius:50%; border:1px solid var(--fg); background:transparent; color:var(--fg); font-size:17px; line-height:1; padding:0; }
-  .ctl button.p { background:var(--fg); color:var(--bg); }
-  .ctl button:active { transform:scale(.9); }
-  .q { min-width:18px; text-align:center; font-size:14px; }
-  .empty { text-align:center; color:var(--mut); padding:50px 0; font-size:13px; letter-spacing:.1em; }
-  #bar { position:fixed; left:0; right:0; bottom:0; background:var(--bg); border-top:1px solid var(--line); padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px)); }
-  #sum { display:flex; align-items:baseline; gap:12px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); margin-bottom:12px; }
-  #cnt { flex:1; }
-  #clr { display:none; background:none; border:none; color:var(--mut); font-size:11px; letter-spacing:.14em; text-transform:uppercase; text-decoration:underline; padding:0; }
-  #tot { color:var(--fg); font-size:17px; letter-spacing:.04em; }
-  #btn { width:100%; padding:17px; border:none; border-radius:2px; background:var(--fg); color:var(--bg); font-size:12px; letter-spacing:.28em; text-transform:uppercase; transition:opacity .2s; }
-  #btn.off { opacity:.35; }
-  #btn:active { transform:scale(.99); }
-  @keyframes in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
-</style>
-
-<header>
-  <div class="brand">MIOPTMOS</div>
-  <div class="sub">ОРИГИНАЛЬНАЯ ЭЛЕКТРОНИКА</div>
-</header>
-<div id="warn">Чтобы заказ дошёл до магазина, откройте каталог кнопкой «🛒 Каталог» внизу чата (после команды /start). Из меню оформить заказ не получится.</div>
-<div id="top"><div class="w">
-  <input id="qidir" placeholder="Поиск: A57, S26 Ultra, Blue…" oninput="chiz()">
-  <div id="tabs"></div>
-</div></div>
-<div class="w" id="royxat"></div>
-<div id="bar">
-  <div id="sum"><span id="cnt">Корзина пуста</span><button id="clr" onclick="clr()">Очистить</button><span id="tot"></span></div>
-  <button id="btn" class="off" onclick="buyurtma()">Оформить заказ</button>
-</div>
-
-<script>
-  const tg = window.Telegram.WebApp;
-  tg.ready();
-  tg.expand();
-
-  function tema() {
-    const d = tg.colorScheme === "dark";
-    document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
-    try { tg.setHeaderColor(d ? "#000000" : "#ffffff"); tg.setBackgroundColor(d ? "#000000" : "#ffffff"); } catch (e) {}
-  }
-  tema();
-  try { tg.onEvent("themeChanged", tema); } catch (e) {}
-  try {
-    if (tg.initDataUnsafe && tg.initDataUnsafe.query_id) document.getElementById("warn").style.display = "block";
-  } catch (e) {}
-
-  function hap() { try { tg.HapticFeedback.impactOccurred("light"); } catch (e) {} }
-  function say(m) { if (tg.showAlert) { try { tg.showAlert(m); return; } catch (e) {} } alert(m); }
-
-  const FL = { k:"🇰🇿", u:"🇦🇪", z:"🇦🇪🇿🇦", r:"🇷🇺", i:"🇮🇳", m:"🇲🇾", d:"🇮🇩" };
-
-  const DATA = `
-#Galaxy A
+const DATA = `
+#Galaxy A|Samsung|Galaxy
 @A07S
 4/64 Black|10300|k
 4/64 Green|10300|k
@@ -147,7 +58,7 @@
 12/512 Gray 5G|40900|m
 12/512 Icyblue 5G|42500|z
 12/512 Navi 5G|40000|m
-#Galaxy S25
+#Galaxy S25|Samsung|Galaxy
 @S25 FE
 8/128 Jet Black 5G|37700|i
 8/128 Navi 5G|37700|i
@@ -171,7 +82,7 @@
 12/1tb Gray 5G|78900|z
 12/1tb SilverBlue 5G|78900|z
 12/1tb WhiteSilver 5G|78900|z
-#Galaxy S26
+#Galaxy S26|Samsung|Galaxy
 @S26 FE
 8/128 BlueBerry|41400|k
 8/128 Graphite|41400|k
@@ -216,7 +127,7 @@
 16/1tb Cobalt Violet|117900|z
 16/1tb Sky Blue|117900|z
 16/1tb White|117900|z
-#Z Flip · Fold
+#Z Flip · Fold|Samsung|Galaxy
 @Z Flip8
 12/256 Cream|74400|k
 12/256 Graphite|70900|k
@@ -239,7 +150,7 @@
 12/512 Graphite|132900|m
 12/512 Violet|133400|z
 12/512 Violet|131900|m
-#Планшеты
+#Планшеты|Samsung|Galaxy
 @Tab A11
 4/64 Gray LTE X135|11700|k
 4/64 Silver LTE X135|11900|k
@@ -248,162 +159,90 @@
 8/128GB Gray LTE|16700|k
 @Tab S10 Lite
 5G 8/256GB Coral Red|38500|r
+#Часы|Samsung|
+@Galaxy Watch Ultra2 47
+Titanium Gray LTE L715 (2026)|35600|
+Titanium Gray LTE L715 (2026)|35000|m
+Titanium Silver LTE L715 (2026)|35600|
+Titanium Silver LTE L715 (2026)|35000|m
+@Galaxy Watch Ultra 47
+Titanium Gray LTE L705 (2025)|26000|
+Titanium Silver LTE L705 (2025)|25800|
+Titanium White LTE L705 (2025)|25300|
+@Galaxy Watch 8 40
+Graphite L320|15100|
+Silver L320|16100|
+@Galaxy Watch 8 44
+Graphite L330|16300|
+Silver L330|16100|
+@Galaxy Watch 8 Classic 46
+Black L500|22300|
+White L500|19300|m
+@Galaxy Watch 9 40
+Graphite L340|20800|k
+@Galaxy Watch 9 44
+Graphite L350|23300|
+Graphite L350|23300|k
+Silver L350|22300|k
+#Наушники · зарядка|Samsung|
+@Galaxy Buds Core
+Black R410|3500|
+White R410|3500|
+@Galaxy Buds4 Pro
+Black R640|13300|
+White R640|14300|
+@Galaxy Buds4
+Black R540|9800|
+Black R540|9800|k
+White R540|10000|k
+@Power Adapter 25W + Cable USB-C 1 m
+Adapter + Cable|2100|
+#Яндекс Станция||
+@Яндекс Станция Миди
+Черные|13450|r||на YaGPT
+@Яндекс Станция Стрит
+Зеленые|7450|r||на YaGPT
+Серые|7450|r||на YaGPT
+Черные|7450|r||на YaGPT
+@Яндекс Станция 3
+Черные|21400|r||на YaGPT
+@Яндекс Станция Макс
+Черный|27400|r||на YaGPT
+Зеленый|27900|r||на YaGPT
+@Яндекс Станция Мини 3
+Черные|7450|r||на YaGPT
+@Яндекс Станция Лайт 2 (с часами)
+Синие|5150|r||на YaGPT
+#Противоударные||
+@Ulefone Armor Rung King 2 Pro
+4/64GB Black|11900|e|2|4 550 мАч
+@Ulefone Armor 24
+12/256GB Black|20900|e|35|22 000 мАч
+@Ulefone Armor 25T Pro
+8/256GB Black|25800|e|2|6 500 мАч
+@Ulefone Armor 33
+12/512GB Black|26500|e|5|25 500 мАч
+@Oukitel WP66
+12/512GB Black|25900|e|6|11 000 мАч
+@Oukitel WP55 Pro
+16/512GB|23000|e|8|11 000 мАч
+@Oukitel WP210
+12/512GB Black|26900|e|11|8 800 мАч
+@Oukitel WP100 Plus
+12/512GB Black|27500|e|5|33 000 мАч
+@Oukitel WP300
+12/512GB Black|27900|e|5|16 000 мАч
+@Cubot King Kong X 5G
+16/256GB Black|22900|e|13|10 200 мАч
+16/512GB Black|24400|e|36|10 200 мАч
+@Cubot King Kong X Pro 5G
+24/256GB Black|26200|e|14|10 200 мАч
+@Cubot King Kong Tab 65
+4/128GB Black|9900|e|4|6 200 мАч
+@Cubot King Kong Tab 2
+8/256GB Black|19200|e|16|20 400 мАч
+@Oukitel Rung King Pad Pro
+8/128GB Black|15400|e|4|10 200 мАч
+@Oukitel Rung King Pad 2 Pro
+8/128GB Black|15800|e|7|10 200 мАч
 `;
-
-  const cats = [], groups = [], items = [];
-  let ci = -1, gi = -1;
-  DATA.trim().split("\n").forEach(function (l) {
-    l = l.trim();
-    if (!l) return;
-    if (l[0] === "#") { cats.push(l.slice(1)); ci = cats.length - 1; return; }
-    if (l[0] === "@") { groups.push({ c: ci, r: l.slice(1), m: "Galaxy " + l.slice(1), v: [] }); gi = groups.length - 1; return; }
-    const p = l.split("|");
-    items.push({ g: gi, n: "Samsung " + groups[gi].r + " " + p[0], s: p[0], p: Number(p[1]), f: FL[p[2]] || "" });
-    groups[gi].v.push(items.length - 1);
-  });
-
-  const SK = "mm_cart_v2";
-  function key(i) { return items[i].n + "|" + items[i].f + "|" + items[i].p; }
-  const qty = items.map(function () { return 0; });
-  try {
-    const s = JSON.parse(localStorage.getItem(SK) || "{}");
-    items.forEach(function (it, i) { qty[i] = s[key(i)] || 0; });
-  } catch (e) {}
-  function save() {
-    try {
-      const o = {};
-      qty.forEach(function (x, i) { if (x) o[key(i)] = x; });
-      localStorage.setItem(SK, JSON.stringify(o));
-    } catch (e) {}
-  }
-
-  let cat = -1, W = [], srch = false, sending = false;
-  const opn = {};
-
-  function fmt(n) { return n.toLocaleString("ru-RU"); }
-  function vr(n) {
-    const a = n % 10, b = n % 100;
-    if (a === 1 && b !== 11) return "вариант";
-    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "варианта";
-    return "вариантов";
-  }
-
-  function tabs() {
-    let h = '<button class="tab' + (cat === -1 ? " on" : "") + '" onclick="sec(-1)">Все</button>';
-    cats.forEach(function (c, i) {
-      h += '<button class="tab' + (cat === i ? " on" : "") + '" onclick="sec(' + i + ')">' + c + "</button>";
-    });
-    document.getElementById("tabs").innerHTML = h;
-  }
-  function sec(i) { cat = i; tabs(); chiz(); window.scrollTo(0, 0); }
-
-  function vis(g) {
-    return groups[g].v.filter(function (i) {
-      if (!W.length) return true;
-      const h = (groups[g].m + " " + items[i].n).toLowerCase();
-      return W.every(function (t) { return h.indexOf(t) > -1; });
-    });
-  }
-
-  function body(g) {
-    return vis(g).map(function (i) {
-      const it = items[i];
-      return '<div class="v' + (qty[i] ? " sel" : "") + '" id="v' + i + '"><div class="vi"><div class="vs">' + it.s +
-        '</div><div class="vp"><b>' + fmt(it.p) + " ₽</b>" + it.f + '</div></div><div class="ctl">' +
-        '<button onclick="olib(' + i + ')">−</button><span class="q" id="q' + i + '">' + qty[i] +
-        '</span><button class="p" onclick="qosh(' + i + ')">+</button></div></div>';
-    }).join("");
-  }
-
-  function chiz() {
-    W = document.getElementById("qidir").value.toLowerCase().split(/\s+/).filter(Boolean);
-    srch = W.length > 0;
-    let h = "", last = -1;
-    groups.forEach(function (gr, g) {
-      if (cat !== -1 && gr.c !== cat) return;
-      const v = vis(g);
-      if (!v.length) return;
-      if (cat === -1 && gr.c !== last) { h += '<div class="h">' + cats[gr.c] + "</div>"; last = gr.c; }
-      const mn = Math.min.apply(null, v.map(function (i) { return items[i].p; }));
-      const op = srch || opn[g];
-      h += '<div class="g' + (op ? " open" : "") + '" id="g' + g + '"><button class="gh" onclick="tog(' + g + ')">' +
-        '<div class="gt"><div class="gn">' + gr.m + '</div><div class="gs">' + v.length + " " + vr(v.length) + " · " +
-        (v.length > 1 ? "от " : "") + fmt(mn) + ' ₽</div></div><span class="bdg" id="b' + g + '"></span><span class="chev"></span></button>' +
-        '<div class="gb" id="gb' + g + '">' + (op ? body(g) : "") + "</div></div>";
-    });
-    document.getElementById("royxat").innerHTML = h || '<div class="empty">Ничего не найдено</div>';
-    badges();
-    bar();
-  }
-
-  function tog(g) {
-    if (srch) return;
-    opn[g] = !opn[g];
-    document.getElementById("g" + g).classList.toggle("open", !!opn[g]);
-    document.getElementById("gb" + g).innerHTML = opn[g] ? body(g) : "";
-    hap();
-  }
-
-  function badges() {
-    groups.forEach(function (gr, g) {
-      const b = document.getElementById("b" + g);
-      if (!b) return;
-      let s = 0;
-      gr.v.forEach(function (i) { s += qty[i]; });
-      b.textContent = s;
-      b.style.display = s ? "block" : "none";
-    });
-  }
-
-  function upd(i) {
-    const q = document.getElementById("q" + i);
-    if (q) q.textContent = qty[i];
-    const r = document.getElementById("v" + i);
-    if (r) r.classList.toggle("sel", qty[i] > 0);
-    badges(); bar(); save(); hap();
-  }
-  function qosh(i) { qty[i] += 1; upd(i); }
-  function olib(i) { if (qty[i] > 0) { qty[i] -= 1; upd(i); } }
-  function clr() { qty.fill(0); save(); chiz(); hap(); }
-
-  function bar() {
-    let t = 0, c = 0;
-    qty.forEach(function (x, i) { t += x * items[i].p; c += x; });
-    document.getElementById("cnt").textContent = c ? "Выбрано: " + c + " шт." : "Корзина пуста";
-    document.getElementById("tot").textContent = c ? fmt(t) + " ₽" : "";
-    document.getElementById("clr").style.display = c ? "inline" : "none";
-    document.getElementById("btn").classList.toggle("off", !c);
-  }
-
-  function buyurtma() {
-    if (sending) return;
-    const sel = [];
-    let t = 0, c = 0;
-    qty.forEach(function (x, i) {
-      if (x > 0) { sel.push([items[i].n + " " + items[i].f, x, items[i].p]); t += x * items[i].p; c += x; }
-    });
-    if (!c) { say("Корзина пуста"); return; }
-    const s = JSON.stringify({ soni: c, jami: t, items: sel });
-    if (new TextEncoder().encode(s).length > 4000) { say("Заказ слишком большой. Разделите его на два."); return; }
-    const go = function (ok) {
-      if (!ok) return;
-      sending = true;
-      const b = document.getElementById("btn");
-      b.textContent = "Отправляем…";
-      try { localStorage.removeItem(SK); } catch (e) {}
-      tg.sendData(s);
-      setTimeout(function () {
-        sending = false;
-        b.textContent = "Оформить заказ";
-        save();
-        say("Заказ не отправлен. Закройте каталог и откройте его кнопкой «🛒 Каталог» внизу чата (после команды /start).");
-      }, 3500);
-    };
-    const msg = "Отправить заказ?\n" + c + " шт. на сумму " + fmt(t) + " ₽";
-    if (tg.showConfirm) { try { tg.showConfirm(msg, go); return; } catch (e) {} }
-    go(confirm(msg));
-  }
-
-  tabs();
-  chiz();
-                                    </script>
